@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.50.24.23643",
-      "templateHash": "801093279940639376"
+      "templateHash": "15370969981798687769"
     }
   },
   "parameters": {
@@ -41,6 +41,13 @@
       "type": "string",
       "metadata": {
         "description": "Principal ID of the deploying user. Azure Developer CLI populates this automatically."
+      }
+    },
+    "deploySearch": {
+      "type": "bool",
+      "defaultValue": true,
+      "metadata": {
+        "description": "Deploy AI Search for optional RAG pattern"
       }
     }
   },
@@ -12203,7 +12210,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.50.24.23643",
-              "templateHash": "12485744833668627147"
+              "templateHash": "7919672637359739523"
             }
           },
           "parameters": {
@@ -12257,16 +12264,16 @@
             {
               "type": "Microsoft.CognitiveServices/accounts/deployments",
               "apiVersion": "2024-10-01",
-              "name": "[format('{0}/{1}', parameters('name'), 'gpt-4.1-mini')]",
+              "name": "[format('{0}/{1}', parameters('name'), 'gpt-5.4-mini')]",
               "sku": {
                 "name": "GlobalStandard",
-                "capacity": 1
+                "capacity": 30
               },
               "properties": {
                 "model": {
                   "format": "OpenAI",
-                  "name": "gpt-4.1-mini",
-                  "version": "2024-11-20"
+                  "name": "gpt-5.4-mini",
+                  "version": "2026-03-17"
                 },
                 "raiPolicyName": "Microsoft.DefaultV2"
               },
@@ -12329,6 +12336,7 @@
       ]
     },
     {
+      "condition": "[parameters('deploySearch')]",
       "type": "Microsoft.Resources/deployments",
       "apiVersion": "2025-04-01",
       "name": "search-deploy",
@@ -12458,9 +12466,7 @@
           "appInsightsId": {
             "value": "[reference(resourceId('Microsoft.Resources/deployments', 'monitoring-deploy'), '2025-04-01').outputs.appInsightsId.value]"
           },
-          "aiSearchId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'search-deploy'), '2025-04-01').outputs.searchId.value]"
-          }
+          "aiSearchId": "[if(parameters('deploySearch'), createObject('value', reference(resourceId('Microsoft.Resources/deployments', 'search-deploy'), '2025-04-01').outputs.searchId.value), createObject('value', ''))]"
         },
         "template": {
           "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",

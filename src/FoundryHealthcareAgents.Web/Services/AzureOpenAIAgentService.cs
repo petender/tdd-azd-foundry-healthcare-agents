@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Azure;
-using Azure.AI.OpenAI;
+using OpenAI;
+using System.ClientModel.Primitives;
 using Azure.Identity;
 using FoundryHealthcareAgents.Web.Models;
 
@@ -25,7 +26,7 @@ public class AzureOpenAIAgentService : IAgentService
             ?? configuration["AzureOpenAI:Endpoint"];
         var deployment = configuration["AZURE_OPENAI_DEPLOYMENT"]
             ?? configuration["AzureOpenAI:DeploymentName"]
-            ?? "gpt-4.1-mini";
+            ?? "gpt-5.4-mini";
 
         if (string.IsNullOrEmpty(endpoint))
         {
@@ -33,8 +34,12 @@ public class AzureOpenAIAgentService : IAgentService
             return;
         }
 
-        var client = new AzureOpenAIClient(new Uri(endpoint), new DefaultAzureCredential());
-        _chatClient = client.GetChatClient(deployment);
+#pragma warning disable OPENAI001
+        _chatClient = new OpenAI.Chat.ChatClient(
+            deployment,
+            new BearerTokenPolicy(new DefaultAzureCredential(), "https://cognitiveservices.azure.com/.default"),
+            new OpenAIClientOptions { Endpoint = new Uri($"{endpoint.TrimEnd('/')}/openai/v1/") });
+#pragma warning restore OPENAI001
     }
 
     public List<AgentProfile> GetAgents() => _agents;
@@ -66,8 +71,9 @@ public class AzureOpenAIAgentService : IAgentService
                 messages.Add(new OpenAI.Chat.AssistantChatMessage(msg.Content));
         }
 
-        var completion = await _chatClient.CompleteChatAsync(messages, cancellationToken: cancellationToken);
-        return completion.Value.Content[0].Text;
+        var options = new OpenAI.Chat.ChatCompletionOptions { MaxOutputTokenCount = 5000 };
+        var completion = await _chatClient.CompleteChatAsync(messages, options, cancellationToken);
+        return completion.Value.Content.FirstOrDefault()?.Text ?? "No response from AI.";
     }
 
     private static T? LoadSeedData<T>(string relativePath)

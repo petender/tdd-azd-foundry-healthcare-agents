@@ -7,7 +7,7 @@
 ## Overview
 
 This demo shows a deployed healthcare AI solution using Azure AI Foundry Hub and Project,
-Azure OpenAI GPT-4o, and a .NET 10 web app with four healthcare agents.
+Azure OpenAI GPT-5.4-mini, and a .NET 10 web app with four healthcare agents.
 
 The live demo emphasizes:
 
@@ -25,7 +25,7 @@ The live demo emphasizes:
 | Web app URL | https://app-fha-dev-qp5yn2.azurewebsites.net/ |
 | AI Foundry Hub | hub-fha-dev-qp5yn2 (swedencentral) |
 | AI Foundry Project | proj-fha-dev-qp5yn2 (swedencentral) |
-| Azure OpenAI | oai-fha-dev-qp5yn2 with gpt-4.1-mini (2025-04-14) |
+| Azure OpenAI | oai-fha-dev-qp5yn2 with gpt-5.4-mini (2026-03-17) |
 | AI Search | srch-fha-dev-qp5yn2 |
 | App Service | app-fha-dev-qp5yn2 (eastus2, Linux) |
 | Key Vault | kv-fha-dev-qp5yn2 |
@@ -60,7 +60,7 @@ Validation timestamp: 2026-05-16
 | App Service running | `az webapp show --name app-fha-dev-qp5yn2 --resource-group rg-foundry-healthcare-agents --subscription 498ab842-278f-45f8-ac5c-dc89061565cd --query "{state:state,httpsOnly:httpsOnly}" --output table` | PASS | State = Running, HttpsOnly = True |
 | Web endpoint reachable | `Invoke-WebRequest https://app-fha-dev-qp5yn2.azurewebsites.net/` | PASS | HTTP 200 |
 | Azure OpenAI account ready | `az cognitiveservices account show --name oai-fha-dev-qp5yn2 --resource-group rg-foundry-healthcare-agents --subscription 498ab842-278f-45f8-ac5c-dc89061565cd --output table` | PASS | ProvisioningState = Succeeded |
-| GPT deployment exists | `az cognitiveservices account deployment list --name oai-fha-dev-qp5yn2 --resource-group rg-foundry-healthcare-agents --subscription 498ab842-278f-45f8-ac5c-dc89061565cd --output table` | PASS | gpt-4.1-mini, State = Succeeded |
+| GPT deployment exists | `az cognitiveservices account deployment list --name oai-fha-dev-qp5yn2 --resource-group rg-foundry-healthcare-agents --subscription 498ab842-278f-45f8-ac5c-dc89061565cd --output table` | Check after deployment | Expected: gpt-5.4-mini, State = Succeeded |
 | App Insights provisioned | `az monitor app-insights component show --app appi-fha-dev-qp5yn2 --resource-group rg-foundry-healthcare-agents --subscription 498ab842-278f-45f8-ac5c-dc89061565cd --output table` | PASS | ProvisioningState = Succeeded |
 
 ## Demo Setup (If Not Already Deployed)
@@ -123,13 +123,13 @@ What to show:
 
 1. Open Hub `hub-fha-dev-qp5yn2` overview.
 2. Open Project `proj-fha-dev-qp5yn2` overview.
-3. In Azure OpenAI `oai-fha-dev-qp5yn2`, open model deployments and show `gpt-4.1-mini`.
+3. In Azure OpenAI `oai-fha-dev-qp5yn2`, open model deployments and show `gpt-5.4-mini`.
 4. Open AI Search `srch-fha-dev-qp5yn2` overview to discuss optional RAG extension.
 
 What to say:
 
 - Hub and Project separate governance from solution implementation.
-- GPT-4o provides high-quality, conversational healthcare responses in this demo.
+- GPT-5.4-mini provides high-quality, conversational healthcare responses in this demo.
 - AI Search can be wired to enterprise knowledge for retrieval-augmented workflows.
 
 Expected result:
@@ -143,7 +143,7 @@ If it fails:
 
 ![TODO: capture screenshot - foundry hub overview](images/foundry-hub-overview.png)
 ![TODO: capture screenshot - foundry project overview](images/foundry-project-overview.png)
-![TODO: capture screenshot - openai gpt-4.1-mini deployment](images/openai-gpt4o-deployment.png)
+![TODO: capture screenshot - openai gpt-5.4-mini deployment](images/openai-gpt4o-deployment.png)
 ![TODO: capture screenshot - ai search overview](images/ai-search-overview.png)
 
 ### 3. App Service and Identity Configuration (4 minutes)
@@ -240,7 +240,7 @@ If it fails:
 ## Key Talking Points
 
 - Azure AI Foundry Hub and Project provide clean separation of platform and workload.
-- GPT-4o gives strong reasoning quality for patient-facing conversational patterns.
+- GPT-5.4-mini gives strong reasoning quality for patient-facing conversational patterns.
 - Managed identity with `DefaultAzureCredential` avoids secret sprawl.
 - Multi-agent architecture helps map AI behavior to business domains.
 - App Insights enables measurable demo outcomes, not just a UI walkthrough.

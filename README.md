@@ -52,7 +52,7 @@ azd up
 
 ## What is the demo scenario about?
 
-This demo deploys an Azure AI Foundry environment configured for healthcare AI agent scenarios. It provisions an AI Foundry Hub and Project in swedencentral with a GPT-4o model deployment, plus supporting infrastructure (Storage, Key Vault, Application Insights, Log Analytics) in eastus2. The agents are configured for healthcare use cases including patient triage, appointment scheduling, clinical Q&A, and medication information — all using synthetic data for safe demonstration.
+This demo deploys an Azure AI Foundry environment configured for healthcare AI agent scenarios. It provisions an AI Foundry Hub and Project in swedencentral with a GPT-5.4-mini model deployment, plus supporting infrastructure (Storage, Key Vault, Application Insights, Log Analytics) in eastus2. The agents are configured for healthcare use cases including patient triage, appointment scheduling, clinical Q&A, and medication information — all using synthetic data for safe demonstration.
 
 ## 📋 Project Summary
 
@@ -77,7 +77,7 @@ This demo deploys an Azure AI Foundry environment configured for healthcare AI a
 | ---------------------- | ----------------------- | -------------- |
 | AI Foundry Hub         | `hub-fha-dev-qp5yn2`   | swedencentral  |
 | AI Foundry Project     | `proj-fha-dev-qp5yn2`  | swedencentral  |
-| Azure OpenAI (GPT-4o) | `oai-fha-dev-qp5yn2`   | swedencentral  |
+| Azure OpenAI (GPT-5.4-mini) | `oai-fha-dev-qp5yn2`   | swedencentral  |
 | AI Search              | `srch-fha-dev-qp5yn2`  | swedencentral  |
 | App Service            | `app-fha-dev-qp5yn2`   | eastus2        |
 | App Service Plan       | `asp-fha-dev`           | eastus2        |

@@ -19,7 +19,7 @@
 
 | Category | Required | Status | Notes |
 | -------- | -------- | ------ | ----- |
-| Scope | AI Foundry Hub + Project, OpenAI GPT-4o, supporting infra, web app | ✅ Defined | Healthcare AI agent demo |
+| Scope | AI Foundry Hub + Project, OpenAI GPT-5.4-mini, supporting infra, web app | ✅ Defined | Healthcare AI agent demo |
 | Scale | 1–10 daily users, 1–5 concurrent | ✅ Defined | Demo/PoC workload |
 | Region | swedencentral (AI), eastus2 (infra) | ✅ Defined | Dual-region strategy |
 | Budget | ~$100–300/month | ✅ Defined | Smallest viable SKUs |
@@ -31,7 +31,7 @@ All prerequisites confirmed — proceeding with assessment.
 
 ## 💎 Executive Summary
 
-This architecture deploys an **Azure AI Foundry Hub + Project** in swedencentral with a GPT-4o model deployment for healthcare agent reasoning. A **.NET 10 sample web app** (chat UI) is hosted on **Azure App Service** in eastus2 and communicates with the AI Foundry agent endpoint using Managed Identity. Supporting infrastructure (Storage, Key Vault, Log Analytics, Application Insights) is colocated in eastus2 for cost efficiency.
+This architecture deploys an **Azure AI Foundry Hub + Project** in swedencentral with a GPT-5.4-mini model deployment for healthcare agent reasoning. A **.NET 10 sample web app** (chat UI) is hosted on **Azure App Service** in eastus2 and communicates with the AI Foundry agent endpoint using Managed Identity. Supporting infrastructure (Storage, Key Vault, Log Analytics, Application Insights) is colocated in eastus2 for cost efficiency.
 
 The design prioritizes **simplicity and cost-effectiveness** for demo/PoC use — public endpoints, minimal SKUs, no VNet complexity.
 
@@ -41,7 +41,7 @@ The design prioritizes **simplicity and cost-effectiveness** for demo/PoC use �
 flowchart TB
     User["👤 Demo Presenter"] --> App["💻 App Service\n(.NET 10 Chat UI)\neastus2"]
     App --> Agent["🤖 AI Foundry Agent\nswedencentral"]
-    Agent --> GPT4o["🧠 GPT-4o\n(Standard Deployment)"]
+    Agent --> GPT54mini["🧠 GPT-5.4-mini\n(Global Standard Deployment)"]
     Agent --> Search["🔍 AI Search\n(Optional - RAG)"]
     App --> AppI["📊 App Insights\neastus2"]
     AppI --> LAW["📋 Log Analytics\neastus2"]
@@ -49,7 +49,7 @@ flowchart TB
     subgraph "swedencentral — AI Services"
         Hub["🏢 AI Foundry Hub"]
         Project["📁 AI Foundry Project"]
-        GPT4o
+        GPT54mini
         Search
         Hub --> Project
         Project --> Agent
@@ -76,7 +76,7 @@ flowchart TB
 | ------- | --------------- | ------ | ------------- | ----------------- |
 | Azure AI Foundry Hub | Basic | swedencentral | System-assigned managed identity | Included (no separate charge) |
 | Azure AI Foundry Project | — | swedencentral | Connected to Hub | Included |
-| Azure OpenAI (GPT-4o) | S0 / Standard deployment | swedencentral | 1K TPM capacity, `2024-11-20` version | ~$0–15 (pay-per-token) |
+| Azure OpenAI (GPT-5.4-mini) | S0 / Global Standard deployment | swedencentral | 30K TPM capacity, `2026-03-17` version | ~$0–15 (pay-per-token) |
 | Storage Account | Standard_LRS | eastus2 | Blob + Table, HTTPS only, no public blob access | ~$1–5 |
 | Key Vault | Standard | eastus2 | RBAC authorization, purge protection enabled | ~$0.03/operation |
 | Log Analytics Workspace | PerGB2018 | eastus2 | 5 GB daily cap, 30-day retention | ~$5–10 |
@@ -94,7 +94,7 @@ flowchart TB
 | Decision | Choice | Rationale |
 | -------- | ------ | --------- |
 | AI platform | Azure AI Foundry (Hub + Project) | Native agent framework, portal playground, built-in evaluation tools |
-| Model hosting | GPT-4o Standard deployment | Best reasoning capability for healthcare triage; Standard SKU is pay-per-token with no upfront cost |
+| Model hosting | GPT-5.4-mini Global Standard deployment | Pay-per-token demonstration; Global Standard can process data outside the resource region |
 | Web app hosting | App Service (B1 Linux) | Simpler deployment model than Container Apps; azd native support; sufficient for demo traffic |
 | Observability | App Insights + Log Analytics | Workspace-based App Insights provides unified telemetry with agent tracing |
 | Secrets management | Key Vault with RBAC | No access policies; system-assigned MI for all consumers |
@@ -146,7 +146,7 @@ flowchart TB
 
 | Component | Monthly Est. | Notes |
 | --------- | ------------ | ----- |
-| Azure OpenAI GPT-4o | $0–30 | Pay-per-token; ~$0.005/1K input tokens; demo usage is minimal |
+| Azure OpenAI GPT-5.4-mini | $0–30 | Pay-per-token; check current Azure OpenAI pricing; demo usage is minimal |
 | App Service B1 | $13 | Fixed — always running |
 | Storage Account (LRS) | $1–3 | Minimal blob storage for AI Foundry |
 | Log Analytics | $5–10 | 5 GB/day cap; demo generates minimal logs |
@@ -162,7 +162,7 @@ flowchart TB
 
 | Region | Resources | Justification |
 | ------ | --------- | ------------- |
-| **swedencentral** | AI Foundry Hub, AI Foundry Project, Azure OpenAI (GPT-4o), AI Search (optional) | GPT-4o model availability; EU data residency |
+| **swedencentral** | AI Foundry Hub, AI Foundry Project, Azure OpenAI (GPT-5.4-mini), AI Search (optional) | GPT-5.4-mini model availability; Global Standard may process outside the EU |
 | **eastus2** | App Service, Storage Account, Key Vault, Log Analytics, App Insights | Primary Azure region; lower latency for supporting infra; cost-effective |
 
 ### Cross-region Latency
@@ -192,7 +192,7 @@ App Service (eastus2) → AI Foundry Agent (swedencentral): ~80–120ms round-tr
 │                                                          │
 │  AI Foundry Hub                                          │
 │    └── AI Foundry Project                                │
-│          └── Agent (GPT-4o)                              │
+│          └── Agent (GPT-5.4-mini)                              │
 │                └── (Optional) AI Search for RAG          │
 └─────────────────────────────────────────────────────────┘
 ```
@@ -221,7 +221,7 @@ The architecture is ready for implementation with the following key parameters:
 | --- | --- | --- | --- |
 | 1 | AI Foundry Hub | Basic | swedencentral, system MI, linked to KV + Storage |
 | 2 | AI Foundry Project | — | Connected to Hub |
-| 3 | Azure OpenAI (GPT-4o) | S0 Standard, 1K TPM | swedencentral, model version `2024-11-20` |
+| 3 | Azure OpenAI (GPT-5.4-mini) | S0 Global Standard, 30K TPM | swedencentral, model version `2026-03-17` |
 | 4 | Storage Account | Standard_LRS | eastus2, HTTPS only, no public blob |
 | 5 | Key Vault | Standard | eastus2, RBAC auth, purge protection |
 | 6 | Log Analytics Workspace | PerGB2018 | eastus2, 30-day retention |
