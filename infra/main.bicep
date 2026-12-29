@@ -16,8 +16,6 @@ param projectName string = 'foundry-healthcare-agents'
 @description('Principal ID of the deploying user. Azure Developer CLI populates this automatically.')
 param principalId string
 
-@description('Deploy AI Search for optional RAG pattern')
-param deploySearch bool = true
 
 // Variables
 var uniqueSuffix = uniqueString(resourceGroup().id)
@@ -108,7 +106,7 @@ module openAi 'modules/openai.bicep' = {
 }
 
 // Module: AI Search (optional — declared before AI Hub for dependency clarity)
-module search 'modules/search.bicep' = if (deploySearch) {
+module search 'modules/search.bicep' = {
   name: 'search-deploy'
   params: {
     name: searchName
@@ -127,7 +125,7 @@ module aiHub 'modules/ai-hub.bicep' = {
     storageAccountId: storageAccount.outputs.resourceId
     keyVaultId: keyVault.outputs.resourceId
     appInsightsId: monitoring.outputs.appInsightsId
-    aiSearchId: deploySearch ? search.outputs.searchId : ''
+    aiSearchId: search.outputs.searchId
   }
 }
 

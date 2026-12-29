@@ -30,18 +30,18 @@ resource openAi 'Microsoft.CognitiveServices/accounts@2024-10-01' = {
   }
 }
 
-// GPT-4o model deployment
+// GPT-4.1-mini model deployment
 resource gpt4oDeployment 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01' = {
   parent: openAi
-  name: 'gpt-4o'
+  name: 'gpt-4.1-mini'
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: 1
   }
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4o'
+      name: 'gpt-4.1-mini'
       version: '2024-11-20'
     }
     raiPolicyName: 'Microsoft.DefaultV2'

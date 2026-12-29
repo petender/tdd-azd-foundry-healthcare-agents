@@ -25,7 +25,7 @@ public class AzureOpenAIAgentService : IAgentService
             ?? configuration["AzureOpenAI:Endpoint"];
         var deployment = configuration["AZURE_OPENAI_DEPLOYMENT"]
             ?? configuration["AzureOpenAI:DeploymentName"]
-            ?? "gpt-4o";
+            ?? "gpt-4.1-mini";
 
         if (string.IsNullOrEmpty(endpoint))
         {
