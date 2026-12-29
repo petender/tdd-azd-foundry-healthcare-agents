@@ -96,7 +96,7 @@ module storageAccount 'br/public:avm/res/storage/storage-account:0.14.0' = {
   }
 }
 
-// Module: OpenAI (Cognitive Services with GPT-4o)
+// Module: OpenAI (Cognitive Services with GPT-5.4-mini)
 module openAi 'modules/openai.bicep' = {
   name: 'openai-deploy'
   params: {
@@ -127,7 +127,7 @@ module aiHub 'modules/ai-hub.bicep' = {
     storageAccountId: storageAccount.outputs.resourceId
     keyVaultId: keyVault.outputs.resourceId
     appInsightsId: monitoring.outputs.appInsightsId
-    aiSearchId: deploySearch ? search.outputs.searchId : ''
+    aiSearchId: deploySearch ? search!.outputs.searchId : ''
   }
 }
 

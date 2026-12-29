@@ -45,7 +45,7 @@ This is a **demo/PoC workload** for training and presentation purposes. The scen
 | --- | ----------------------------------- | ---------- | -------------------------------------------------------------------- |
 | 1   | Azure AI Foundry Hub deployment     | 🔴 Must    | Hub provisioned in swedencentral with managed identity               |
 | 2   | Azure AI Foundry Project            | 🔴 Must    | Project connected to Hub, accessible via portal                      |
-| 3   | AI Model deployment (GPT-4o)        | 🔴 Must    | Model deployed and callable from the Project                         |
+| 3   | AI Model deployment (GPT-5.4-mini)        | 🔴 Must    | Model deployed and callable from the Project                         |
 | 4   | Agent configuration — Patient Triage | 🟡 Should  | Agent responds to symptom descriptions with triage guidance          |
 | 5   | Agent configuration — Appointment   | 🟡 Should  | Agent handles appointment scheduling queries                         |
 | 6   | Agent configuration — Clinical Q&A  | 🟡 Should  | Agent answers general clinical questions                             |
@@ -58,7 +58,7 @@ This is a **demo/PoC workload** for training and presentation purposes. The scen
 | ------------------------------ | ----------------- | --------------- | ------------------------------------ |
 | Azure AI Foundry Hub           | Basic             | swedencentral   | Central AI workspace hub             |
 | Azure AI Foundry Project       | —                 | swedencentral   | Project workspace for agents         |
-| Azure OpenAI Service           | S0                | swedencentral   | GPT-4o model hosting                 |
+| Azure OpenAI Service           | S0                | swedencentral   | GPT-5.4-mini model hosting                 |
 | Storage Account                | Standard_LRS      | eastus2         | Hub data storage                     |
 | Key Vault                      | Standard          | eastus2         | Secrets and key management           |
 | Application Insights           | —                 | eastus2         | Agent telemetry and monitoring       |
@@ -139,7 +139,7 @@ This is a **demo/PoC workload** for training and presentation purposes. The scen
 | -------------------- | ------------------------------------------------------------------------------------------------ |
 | Critical Constraints | Demo budget (~$300/month max), smallest viable SKUs, no real PHI data                            |
 | Key Decisions        | Dual-region (swedencentral for AI, eastus2 for infra), public endpoints acceptable, no VNet      |
-| Open Risks           | GPT-4o quota availability in swedencentral, AI Foundry preview feature stability                 |
+| Open Risks           | GPT-5.4-mini quota availability in swedencentral, AI Foundry preview feature stability                 |
 | Recommended Pattern  | Interactive AI Agent with Azure AI Foundry Hub + Project                                         |
 
 ### Requirements Completeness

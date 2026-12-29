@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.41.2.15936",
-      "templateHash": "10165333312443306360"
+      "version": "0.50.24.23643",
+      "templateHash": "15370969981798687769"
     }
   },
   "parameters": {
@@ -26,13 +26,8 @@
     "environment": {
       "type": "string",
       "defaultValue": "dev",
-      "allowedValues": [
-        "dev",
-        "staging",
-        "prod"
-      ],
       "metadata": {
-        "description": "Environment name (dev, staging, prod)"
+        "description": "Environment name"
       }
     },
     "projectName": {
@@ -114,8 +109,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.41.2.15936",
-              "templateHash": "4156686022034851525"
+              "version": "0.50.24.23643",
+              "templateHash": "4032929995631703304"
             }
           },
           "parameters": {
@@ -12214,8 +12209,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.41.2.15936",
-              "templateHash": "7207683404571856276"
+              "version": "0.50.24.23643",
+              "templateHash": "7919672637359739523"
             }
           },
           "parameters": {
@@ -12269,16 +12264,16 @@
             {
               "type": "Microsoft.CognitiveServices/accounts/deployments",
               "apiVersion": "2024-10-01",
-              "name": "[format('{0}/{1}', parameters('name'), 'gpt-4o')]",
+              "name": "[format('{0}/{1}', parameters('name'), 'gpt-5.4-mini')]",
               "sku": {
-                "name": "Standard",
-                "capacity": 1
+                "name": "GlobalStandard",
+                "capacity": 30
               },
               "properties": {
                 "model": {
                   "format": "OpenAI",
-                  "name": "gpt-4o",
-                  "version": "2024-11-20"
+                  "name": "gpt-5.4-mini",
+                  "version": "2026-03-17"
                 },
                 "raiPolicyName": "Microsoft.DefaultV2"
               },
@@ -12367,8 +12362,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.41.2.15936",
-              "templateHash": "2796353214052768766"
+              "version": "0.50.24.23643",
+              "templateHash": "17006809247854684442"
             }
           },
           "parameters": {
@@ -12479,8 +12474,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.41.2.15936",
-              "templateHash": "13991159488323139982"
+              "version": "0.50.24.23643",
+              "templateHash": "2091353991925814960"
             }
           },
           "parameters": {
@@ -12639,8 +12634,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.41.2.15936",
-              "templateHash": "15186572244077981888"
+              "version": "0.50.24.23643",
+              "templateHash": "11202808938657060154"
             }
           },
           "parameters": {
@@ -12759,8 +12754,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.41.2.15936",
-              "templateHash": "10806246345373588643"
+              "version": "0.50.24.23643",
+              "templateHash": "4956046144848464466"
             }
           },
           "parameters": {
@@ -13366,7 +13361,7 @@
                     "value": "[parameters('location')]"
                   },
                   "tags": {
-                    "value": "[parameters('tags')]"
+                    "value": "[union(parameters('tags'), createObject('azd-service-name', 'web'))]"
                   },
                   "kind": {
                     "value": "app,linux"
@@ -18680,8 +18675,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.41.2.15936",
-              "templateHash": "1661255144617629477"
+              "version": "0.50.24.23643",
+              "templateHash": "6783594349255345992"
             }
           },
           "parameters": {
